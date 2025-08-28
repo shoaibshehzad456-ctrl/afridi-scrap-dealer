@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Afridi Scrap Dealer</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f4f4f9;
+    }
+    header {
+      background: darkblue;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+    }
+    header img {
+      height: 60px;
+      width: auto;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      background: #222;
+    }
+    nav a {
+      color: white;
+      padding: 14px 20px;
+      text-decoration: none;
+    }
+    nav a:hover {
+      background: darkblue;
+    }
+    section {
+      padding: 30px;
+    }
+    h1, h2, h3 {
+      color: darkblue;
+    }
+    .calculator table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 10px;
+    }
+    .calculator th, .calculator td {
+      border: 1px solid #ddd;
+      padding: 8px;
+      text-align: center;
+    }
+    .calculator th {
+      background: #eee;
+    }
+    footer {
+      background: #222;
+      color: white;
+      text-align: center;
+      padding: 10px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <img src="logo.png" alt="Afridi Scrap Dealer Logo">
+    <h1>Afridi Scrap Dealer</h1>
+  </header>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#calculator">Scrap Calculator</a>
+    <a href="#scrap">Scrap We Buy</a>
+    <a href="#about">About Us</a>
+    <a href="#contact">Contact Us</a>
+  </nav>
+
+  <!-- Home Section -->
+  <section id="home">
+    <h2>Welcome to Afridi Scrap Dealer</h2>
+    <p>
+      Afridi Scrap Dealer is your reliable partner in the scrap trading and recycling industry. 
+      With years of experience, we specialize in buying, selling, and recycling all types of scrap materials.
+    </p>
+    <p>
+      We believe scrap is not waste—it’s a valuable resource. Through responsible handling and recycling, 
+      we help customers recover value while contributing to a cleaner and greener environment.
+    </p>
+  </section>
+
+  <!-- Scrap Calculator -->
+  <section id="calculator">
+    <h2>Scrap Calculator</h2>
+    <div class="calculator">
+      <table id="scrapTable">
+        <tr>
+          <th>Scrap Type</th>
+          <th>Rate (PKR/kg)</th>
+          <th>Weight (kg)</th>
+          <th>Total (PKR)</th>
+        </tr>
+        <tr>
+          <td>Genuine Scrap</td>
+          <td class="rate">328</td>
+          <td><input type="number" class="weight" data-rate="328" placeholder="Enter weight" oninput="updateTotal(this)"></td>
+          <td class="rowTotal">0</td>
+        </tr>
+        <tr>
+          <td>Repair Scrap</td>
+          <td class="rate">318</td>
+          <td><input type="number" class="weight" data-rate="318" placeholder="Enter weight" oninput="updateTotal(this)"></td>
+          <td class="rowTotal">0</td>
+        </tr>
+      </table>
+      <h3 id="grandTotal">Grand Total: PKR 0</h3>
+    </div>
+  </section>
+
+  <!-- Scrap We Buy -->
+  <section id="scrap">
+    <h2>Scrap We Buy</h2>
+    <ul>
+      <li>Metal Scrap – Iron, steel, aluminum, copper, brass, and mixed metals</li>
+      <li>Industrial Scrap – Factory surplus, machinery parts, production waste</li>
+      <li>Electronic Scrap – Old computers, wires, cables, batteries, and other e-waste</li>
+      <li>Plastic Scrap – Recyclable plastics, packaging waste, and plastic products</li>
+      <li>Construction Scrap – Pipes, sheets, doors, windows, demolition waste</li>
+      <li>General Scrap – Household items, old furniture, junk, and miscellaneous goods</li>
+    </ul>
+  </section>
+
+  <!-- About Us -->
+  <section id="about">
+    <h2>About Us</h2>
+    <p>
+      Afridi Scrap Dealer is a professional scrap trading company known for honesty, transparency, and fair dealings. 
+      Our team ensures clients always get the best market price, whether it’s bulk industrial scrap or small household collections.
+    </p>
+    <p>
+      ✔ Fair & Competitive Pricing  
+      ✔ Trusted & Reliable  
+      ✔ Quick Service  
+      ✔ Large Network  
+      ✔ Eco-Friendly Practices  
+    </p>
+    <h3>Our Vision</h3>
+    <p>
+      To become the leading scrap dealer in Pakistan by maintaining professionalism, providing value to clients, 
+      and supporting environmental sustainability through recycling initiatives.
+    </p>
+  </section>
+
+  <!-- Contact Us -->
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <p>📞 +92 306 9174402</p>
+    <p>📧 info@afridi-scrap.pk</p>
+    <p>📍 Malak Hamza Street, Zeb Traders, Jameel Chowk, Ring Road, Peshawar</p>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Afridi Scrap Dealer – Turning Scrap into Value</p>
+  </footer>
+
+  <script>
+    function updateTotal(el) {
+      let rate = parseFloat(el.getAttribute("data-rate"));
+      let weight = parseFloat(el.value) || 0;
+      let total = rate * weight;
+      let row = el.closest("tr");
+      row.querySelector(".rowTotal").innerText = total.toFixed(2);
+      calculateGrandTotal();
+    }
+
+    function calculateGrandTotal() {
+      let totals = document.querySelectorAll(".rowTotal");
+      let sum = 0;
+      totals.forEach(td => sum += parseFloat(td.innerText));
+      document.getElementById("grandTotal").innerText = "Grand Total: PKR " + sum.toFixed(2);
+    }
+  </script>
+
+</body>
+</html>
